@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Smiley Drawing</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #89f7fe, #66a6ff);
+            text-align: center;
+            margin: 0;
+            padding: 40px;
+        }
+
+        h1 {
+            color: #222;
+        }
+
+        .container {
+            background: white;
+            width: 450px;
+            margin: auto;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px #555;
+        }
+
+        canvas {
+            border: 3px solid #333;
+            border-radius: 10px;
+            background: #fff;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <h1>Smiley Face Drawing</h1>
+
+        <canvas id="smileyCanvas"
+                width="350"
+                height="300">
+        </canvas>
+
+        <h3>Have a Nice Day!</h3>
+    </div>
+
+    <script>
+        const canvas = document.getElementById("smileyCanvas");
+        const ctx = canvas.getContext("2d");
+
+        // Draw face
+        ctx.beginPath();
+        ctx.arc(175, 145, 100, 0, 2 * Math.PI);
+        ctx.fillStyle = "yellow";
+        ctx.fill();
+        ctx.strokeStyle = "black";
+        ctx.lineWidth = 4;
+        ctx.stroke();
+
+        // Draw left eye
+        ctx.beginPath();
+        ctx.arc(140, 115, 10, 0, 2 * Math.PI);
+        ctx.fillStyle = "black";
+        ctx.fill();
+
+        // Draw right eye
+        ctx.beginPath();
+        ctx.arc(210, 115, 10, 0, 2 * Math.PI);
+        ctx.fill();
+
+        // Draw nose
+        ctx.beginPath();
+        ctx.arc(175, 150, 7, 0, 2 * Math.PI);
+        ctx.fillStyle = "orange";
+        ctx.fill();
+
+        // Draw smiling mouth
+        ctx.beginPath();
+        ctx.arc(175, 145, 60, 0.2 * Math.PI, 0.8 * Math.PI);
+        ctx.strokeStyle = "red";
+        ctx.lineWidth = 5;
+        ctx.stroke();
+
+    </script>
+
+</body>
+</html>
